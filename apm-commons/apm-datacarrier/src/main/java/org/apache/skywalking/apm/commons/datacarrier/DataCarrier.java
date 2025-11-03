@@ -28,7 +28,7 @@ import org.apache.skywalking.apm.commons.datacarrier.consumer.IDriver;
 import org.apache.skywalking.apm.commons.datacarrier.partition.IDataPartitioner;
 import org.apache.skywalking.apm.commons.datacarrier.partition.SimpleRollingPartitioner;
 
-/**
+/**轻量级的生产者-消费者模式的实现库,在收集到Trace数据之后，会先将Trace数据写入到DataCarrier中缓存，然后由后台线程定时发送到Skywalking服务端
  * DataCarrier main class. use this instance to set Producer/Consumer Model.
  */
 public class DataCarrier<T> {

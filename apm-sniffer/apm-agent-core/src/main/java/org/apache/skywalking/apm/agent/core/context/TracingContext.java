@@ -467,7 +467,7 @@ public class TracingContext implements AbstractTracerContext {
                 }
                 AgentSo11y.measureTracingContextCompletion(false);
                 TraceSegment finishedSegment = segment.finish(limitMechanismWorking);
-                TracingContext.ListenerManager.notifyFinish(finishedSegment);
+                TracingContext.ListenerManager.notifyFinish(finishedSegment);//发送至OAP
                 running = false;
             }
         } finally {

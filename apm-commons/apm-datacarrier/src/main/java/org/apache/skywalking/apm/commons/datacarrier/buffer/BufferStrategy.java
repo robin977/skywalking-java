@@ -19,5 +19,5 @@
 package org.apache.skywalking.apm.commons.datacarrier.buffer;
 
 public enum BufferStrategy {
-    BLOCKING, IF_POSSIBLE
+    BLOCKING, IF_POSSIBLE //BLOCKING:阻塞,等待队列有空位置,IF_POSSIBLE:能放就放,不能放就算
 }

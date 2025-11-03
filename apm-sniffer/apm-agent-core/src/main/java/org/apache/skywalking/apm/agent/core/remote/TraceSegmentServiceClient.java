@@ -84,7 +84,7 @@ public class TraceSegmentServiceClient implements BootService, IConsumer<TraceSe
     public void init(final Properties properties) {
 
     }
-
+    //消费DataCarrier
     @Override
     public void consume(List<TraceSegment> data) {
         if (CONNECTED.equals(status)) {
@@ -120,8 +120,9 @@ public class TraceSegmentServiceClient implements BootService, IConsumer<TraceSe
             });
 
             try {
-                for (TraceSegment segment : data) {
+                for (TraceSegment segment : data) {//模型转换:TraceSegment->SegmentObject
                     SegmentObject upstreamSegment = segment.transform();
+                    //发送数据至OAP
                     upstreamSegmentStreamObserver.onNext(upstreamSegment);
                 }
             } catch (Throwable t) {

@@ -231,7 +231,7 @@ public abstract class AbstractMethodInterceptor implements InstanceMethodsAround
                     }
 
                     Integer statusCode = null;
-
+                    //getStatus会被tomcat代理到
                     if (IS_SERVLET_GET_STATUS_METHOD_EXIST && HttpServletResponse.class.isAssignableFrom(response.getClass())) {
                         statusCode = ((HttpServletResponse) response).getStatus();
                     } else if (IS_JAKARTA_SERVLET_GET_STATUS_METHOD_EXIST && jakarta.servlet.http.HttpServletResponse.class.isAssignableFrom(response.getClass())) {

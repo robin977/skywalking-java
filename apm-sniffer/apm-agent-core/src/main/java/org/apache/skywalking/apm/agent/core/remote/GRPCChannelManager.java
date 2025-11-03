@@ -96,11 +96,11 @@ public class GRPCChannelManager implements BootService, Runnable {
         }
         LOGGER.debug("Selected collector grpc service shutdown.");
     }
-
+    //与OAP建立连接成功，通知所有GRPCChannelListener
     @Override
     public void run() {
         LOGGER.debug("Selected collector grpc service running, reconnect:{}.", reconnect);
-        if (IS_RESOLVE_DNS_PERIODICALLY && reconnect) {
+        if (IS_RESOLVE_DNS_PERIODICALLY && reconnect) { //解析用户配置的 skywalking.collector.backend_service 参数，如果写了多个IP地址用逗号分隔
             grpcServers = Arrays.stream(Config.Collector.BACKEND_SERVICE.split(","))
                     .filter(StringUtil::isNotBlank)
                     .map(eachBackendService -> eachBackendService.split(":"))
@@ -132,14 +132,14 @@ public class GRPCChannelManager implements BootService, Runnable {
                     int index = Math.abs(random.nextInt()) % grpcServers.size();
                     if (index != selectedIdx) {
                         selectedIdx = index;
-
+                        //如果这次选到的IP和上次选到的不同就生成 GRPCChannel 对象
                         server = grpcServers.get(index);
                         String[] ipAndPort = server.split(":");
 
                         if (managedChannel != null) {
                             managedChannel.shutdownNow();
                         }
-
+                        //用上面选出来的 ip地址转成 managedChannel
                         managedChannel = GRPCChannel.newBuilder(ipAndPort[0], Integer.parseInt(ipAndPort[1]))
                                                     .addManagedChannelBuilder(new StandardChannelBuilder())
                                                     .addManagedChannelBuilder(new TLSChannelBuilder())
@@ -148,7 +148,7 @@ public class GRPCChannelManager implements BootService, Runnable {
                                                     .build();
                         reconnectCount = 0;
                         reconnect = false;
-                        notify(GRPCChannelStatus.CONNECTED);
+                        notify(GRPCChannelStatus.CONNECTED); //这里改变状态后，所有注册到 GRPCChannelManager 的listener 都会收到 事件变更的事件
                     } else if (managedChannel.isConnected(++reconnectCount > Config.Agent.FORCE_RECONNECTION_PERIOD)) {
                         // Reconnect to the same server is automatically done by GRPC,
                         // therefore we are responsible to check the connectivity and

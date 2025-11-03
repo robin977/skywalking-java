@@ -29,15 +29,15 @@ public class Channels<T> {
     private IDataPartitioner<T> dataPartitioner;
     private final BufferStrategy strategy;
     private final long size;
-
+    //默认是5个channel,即创建5个buffer，每个buffer可以存放300个数据
     public Channels(int channelSize, int bufferSize, IDataPartitioner<T> partitioner, BufferStrategy strategy) {
         this.dataPartitioner = partitioner;
         this.strategy = strategy;
         bufferChannels = new QueueBuffer[channelSize];
-        for (int i = 0; i < channelSize; i++) {
+        for (int i = 0; i < channelSize; i++) {  //阻塞模式：ArrayBlockingQueueBuffer
             if (BufferStrategy.BLOCKING.equals(strategy)) {
                 bufferChannels[i] = new ArrayBlockingQueueBuffer<>(bufferSize, strategy);
-            } else {
+            } else { //Buffer:环形队列
                 bufferChannels[i] = new Buffer<>(bufferSize, strategy);
             }
         }
